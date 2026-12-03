@@ -23,8 +23,14 @@ of the public ones with production learnings folded in.
 | [faststore-webops-cms-preview](faststore-webops-cms-preview) | Preview unpublished FastStore code (WebOps deploy) + new CMS branch content via /api/preview |
 | [vtex-io-rewriter-routing](vtex-io-rewriter-routing) | vtex.rewriter routes: URL resolution, store-indexer, not-found, redirects, product-URL limits |
 | [vtex-app-source-download](vendor/gsbenevides-claude-skills/vtex-app-source-download) † | Download a published VTEX IO app's source straight from the VTEX Registry |
+| [rtex](vendor/vtex-tools-rs/skills/rtex) †                     | rtex CLI (Rust `vtex` toolbelt): session, workspaces, link, apps, settings, `rtex api` |
+| [rtex-release](vendor/vtex-tools-rs/skills/rtex-release) †     | Release, publish, deploy and deprecate VTEX IO apps; read the app registry             |
+| [rtex-site-editor](vendor/vtex-tools-rs/skills/rtex-site-editor) † | Site Editor content as local JSON files (`site-editor pull/push`)                  |
+| [rtex-faststore-cms](vendor/vtex-tools-rs/skills/rtex-faststore-cms) † | FastStore Headless CMS entries and schemas (`content pull/push`, `cms-sync`)   |
+| [rtex-media](vendor/vtex-tools-rs/skills/rtex-media) †         | Media gallery uploads and listing (`media upload/list`)                                |
+| [rtex-redirects](vendor/vtex-tools-rs/skills/rtex-redirects) † | URL redirects as CSV (`redirects pull/push`)                                           |
 
-<sub>† Vendored from [gsbenevides2/claude-skills](https://github.com/gsbenevides2/claude-skills) as a git submodule under `vendor/`, see [Install](#install).</sub>
+<sub>† Vendored as a git submodule under `vendor/`, see [Install](#install): the `rtex-*` skills from [EconverseAG/vtex-tools-rs](https://github.com/EconverseAG/vtex-tools-rs), `vtex-app-source-download` from [gsbenevides2/claude-skills](https://github.com/gsbenevides2/claude-skills).</sub>
 
 ## Install
 
