@@ -22,6 +22,7 @@ of the public ones with production learnings folded in.
 | [commit-guidelines](commit-guidelines)                 | Git commit message rules: format, approval workflow, co-author attribution         |
 | [faststore-webops-cms-preview](faststore-webops-cms-preview) | Preview unpublished FastStore code (WebOps deploy) + new CMS branch content via /api/preview |
 | [vtex-io-rewriter-routing](vtex-io-rewriter-routing) | vtex.rewriter routes: URL resolution, store-indexer, not-found, redirects, product-URL limits |
+| [vtex-environment-audit](vtex-environment-audit) | Audit a VTEX store vs its repo: installed apps, Registry versions/dates, diffs, live checkout |
 | [vtex-app-source-download](vendor/gsbenevides-claude-skills/vtex-app-source-download) † | Download a published VTEX IO app's source straight from the VTEX Registry |
 | [rtex](vendor/vtex-tools-rs/skills/rtex) †                     | rtex CLI (Rust `vtex` toolbelt): session, workspaces, link, apps, settings, `rtex api` |
 | [rtex-release](vendor/vtex-tools-rs/skills/rtex-release) †     | Release, publish, deploy and deprecate VTEX IO apps; read the app registry             |
