@@ -237,7 +237,7 @@ Implications:
 ## Related skills
 
 - [`vtex-io-storefront-react`](../vtex-io-storefront-react/SKILL.md) - Use when the main question is storefront component structure and shopper-facing UI behavior
-- [`vtex-io-admin-react`](../vtex-io-admin-react/SKILL.md) - Use when the main question is Admin UI structure and operational interaction patterns
+- [`vtex-io-admin-ui`](../vtex-io-admin-ui/SKILL.md) - Use when the main question is Admin UI structure and operational interaction patterns
 - [`vtex-io-graphql-api`](../vtex-io-graphql-api/SKILL.md) - Use when the main question is GraphQL schema and resolver design rather than translation infrastructure
 - [`vtex-io-rewriter-routing`](../vtex-io-rewriter-routing/SKILL.md) - Use when the question is per-binding translated URLs/slugs and how routes are indexed
 

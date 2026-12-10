@@ -4,3 +4,6 @@
 [submodule "vendor/vtex-tools-rs"]
 	path = vendor/vtex-tools-rs
 	url = https://github.com/EconverseAG/vtex-tools-rs.git
+[submodule "vendor/vtex-skills"]
+	path = vendor/vtex-skills
+	url = https://github.com/vtex/skills.git

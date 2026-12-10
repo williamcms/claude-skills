@@ -75,7 +75,7 @@ When importing, exporting, or migrating large datasets:
 
 ### `v-*` schema extensions (v-indexed, v-cache, v-security, v-triggers, etc.)
 
-Master Data v2 extends standard JSON Schema with `v-*` properties that control indexing, caching, security, defaults, triggers, and schema inheritance. For the **complete reference** on each extension—when to use, when not to, and detailed configuration—see the [vtex-io-masterdata-strategy](../vtex-io-masterdata-strategy/SKILL.md) skill.
+Master Data v2 extends standard JSON Schema with `v-*` properties that control indexing, caching, security, defaults, triggers, and schema inheritance. For the **complete reference** on each extension—when to use, when not to, and detailed configuration—see the [masterdata-storage-strategy](../masterdata-storage-strategy/SKILL.md) skill.
 
 The essentials for IO app development:
 
@@ -637,7 +637,7 @@ export default new Service<Clients, RecorderState, ParamsContext>({
 
 ## Related skills
 
-- [vtex-io-masterdata-strategy](../vtex-io-masterdata-strategy/SKILL.md) — When to use MD, `v-*` schema extensions reference, indexing strategy, triggers, capacity planning
+- [masterdata-storage-strategy](../masterdata-storage-strategy/SKILL.md) — When to use MD, `v-*` schema extensions reference, indexing strategy, triggers, capacity planning
 - [vtex-io-application-performance](../vtex-io-application-performance/SKILL.md) — IO performance patterns (cache layers, BFF-facing behavior)
 - [vtex-io-service-paths-and-cdn](../vtex-io-service-paths-and-cdn/SKILL.md) — Public vs private routes for MD-backed APIs
 - [vtex-io-session-apps](../vtex-io-session-apps/SKILL.md) — Session transforms that may read from or complement MD-stored state
