@@ -2,7 +2,7 @@
 // (or $CLAUDE_SKILLS_DIR). Symlinks on macOS/Linux, junctions on Windows.
 // Safe to re-run.
 //
-//   node scripts/link.mjs            create/fix links      (npm run link)
+//   node scripts/link.mjs            create/fix links      (npm run skills:link)
 //   node scripts/link.mjs --dry-run  show what would change
 //
 // A link pointing somewhere else is repointed. A real folder or file with the
@@ -23,7 +23,7 @@ for (const { name, rel } of readmeLinkedSkills()) {
   const target = path.join(REPO_ROOT, rel);
   const dest = path.join(SKILLS_DIR, name);
   if (!exists(path.join(target, "SKILL.md"))) {
-    err(`${name}: ${rel}/SKILL.md not found (submodule not initialized? npm run update-vendor -- --init)`);
+    err(`${name}: ${rel}/SKILL.md not found (submodule not initialized? npm run skills:update -- --init)`);
     skipped++;
     continue;
   }

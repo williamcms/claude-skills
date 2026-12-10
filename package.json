@@ -7,8 +7,8 @@
     "node": ">=18"
   },
   "scripts": {
-    "link": "node scripts/link.mjs",
-    "check": "node scripts/check.mjs",
-    "update-vendor": "node scripts/update-vendor.mjs"
+    "skills:link": "node scripts/link.mjs",
+    "skills:check": "node scripts/check.mjs",
+    "skills:update": "node scripts/update-vendor.mjs"
   }
 }

@@ -4,7 +4,7 @@
 //   node scripts/update-vendor.mjs vendor/vtex-skills  update only these
 //   node scripts/update-vendor.mjs --dry-run           fetch and show what would change
 //   node scripts/update-vendor.mjs --init              init/clone missing submodules
-//   (npm run update-vendor -- <args>)
+//   (npm run skills:update -- <args>)
 //
 // For vendor/vtex-skills it also lists the upstream changes to the skills we
 // keep edited at the root ("Edited here" in the README): those are not picked
@@ -75,4 +75,4 @@ for (const p of paths) {
 
 console.log();
 if (dry) info("(dry run, nothing updated)");
-else if (changed) console.log("Next: npm run check, then commit the submodule bump(s): git add vendor && git commit");
+else if (changed) console.log("Next: npm run skills:check, then commit the submodule bump(s): git add vendor && git commit");

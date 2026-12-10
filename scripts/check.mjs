@@ -7,7 +7,7 @@
 //   5. every skill in vendor/vtex-skills is listed somewhere in the README
 //   6. submodules are initialized and at the commit this repo records
 //
-//   node scripts/check.mjs   (npm run check)   exits 1 if anything is wrong
+//   node scripts/check.mjs   (npm run skills:check)   exits 1 if anything is wrong
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -34,7 +34,7 @@ section(`Links in ${SKILLS_DIR}`, () => {
   for (const { name, rel } of linked) {
     const dest = path.join(SKILLS_DIR, name);
     const t = linkTarget(dest);
-    if (t === null) fail(`${name}: not linked (npm run link)`);
+    if (t === null) fail(`${name}: not linked (npm run skills:link)`);
     else if (!samePath(t, path.join(REPO_ROOT, rel))) fail(`${name}: links to ${t}, README says ${rel}`);
     else if (!exists(path.join(dest, "SKILL.md"))) fail(`${name}: link is broken`);
   }
@@ -80,7 +80,7 @@ section("Submodules", () => {
   for (const line of git(["submodule", "status"]).split("\n").filter(Boolean)) {
     const flag = line[0];
     const p = line.slice(1).split(" ")[1];
-    if (flag === "-") fail(`${p}: not initialized (npm run update-vendor -- --init)`);
+    if (flag === "-") fail(`${p}: not initialized (npm run skills:update -- --init)`);
     else if (flag === "U") fail(`${p}: merge conflict`);
     else if (flag === "+") warn(`${p}: checked out at a different commit than recorded (commit it, or \`git submodule update ${p}\` to go back)`);
   }
