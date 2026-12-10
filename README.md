@@ -65,7 +65,23 @@ git clone --recurse-submodules https://github.com/williamcms/claude-skills.git
 ```
 
 `--recurse-submodules` also pulls the vendored skills (marked † above). Already
-cloned without it? Fetch them with `git submodule update --init --recursive`.
+cloned without it? Fetch them with `npm run update-vendor -- --init`.
+
+### Scripts (macOS, Linux, Windows)
+
+Plain Node (18+), no dependencies; run from the repo root. The README is the
+source of truth: the main table above is what gets linked, and the "Edited here"
+rows below are the vendored skills we keep our own version of.
+
+| Command | What it does |
+| ------- | ------------ |
+| `npm run link` | Links every skill in the main table into `~/.claude/skills` (symlink on macOS/Linux, junction on Windows, no admin needed). Repoints stale links; never touches a real folder. `-- --dry-run` to preview. |
+| `npm run check` | Checks the links match the table, edited skills point to the root version, `../<skill>/SKILL.md` links resolve, every `vtex/skills` skill is listed in the README, and submodules are in place. Exits 1 on problems. |
+| `npm run update-vendor` | Updates the submodules to upstream latest and shows the new commits. For `vendor/vtex-skills`, also lists upstream changes to our "Edited here" skills (to port by hand) and new skills missing from the README. `-- --dry-run` to only fetch and report, `-- vendor/<name>` for one submodule, `-- --init` to clone missing ones. Commit the bump afterwards. |
+
+Set `CLAUDE_SKILLS_DIR` to link somewhere other than `~/.claude/skills`.
+
+### Linking by hand
 
 **Windows** (junction, no admin needed):
 
@@ -94,8 +110,10 @@ ln -s /path/to/claude-skills/vendor/gsbenevides-claude-skills/vtex-app-source-do
 Update a vendored skill to its upstream latest:
 
 ```bash
-git submodule update --remote vendor/gsbenevides-claude-skills
+npm run update-vendor -- vendor/gsbenevides-claude-skills
 ```
+
+(or plain `git submodule update --remote vendor/gsbenevides-claude-skills`).
 
 #### VTEX skills library (`vendor/vtex-skills`)
 
@@ -146,8 +164,8 @@ project needs it, then move it to the table above.
 | `vtex-io-masterdata-strategy` | Overlaps `masterdata-storage-strategy`, `vtex-io-masterdata` | [skills/vtex-io-masterdata-strategy](https://github.com/vtex/skills/tree/main/skills/vtex-io-masterdata-strategy) | `vendor/vtex-skills/skills/vtex-io-masterdata-strategy` |
 | `vtex-io-admin-react` | Overlaps `vtex-io-admin-ui` | [skills/vtex-io-admin-react](https://github.com/vtex/skills/tree/main/skills/vtex-io-admin-react) | `vendor/vtex-skills/skills/vtex-io-admin-react` |
 
-After `git submodule update --remote vendor/vtex-skills`, diff the "Edited here"
-skills against `vendor/vtex-skills/skills/` to pull in anything VTEX changed.
+`npm run update-vendor` lists which "Edited here" skills VTEX changed upstream;
+diff those against `vendor/vtex-skills/skills/` and port what makes sense.
 
 **Cross-skill links.** Skills link each other as `../<skill-name>/SKILL.md`,
 which Claude resolves from the symlink in `~/.claude/skills`, not from the repo

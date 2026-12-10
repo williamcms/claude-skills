@@ -1,0 +1,14 @@
+{
+  "name": "claude-skills",
+  "private": true,
+  "description": "Scripts to link, check and update the skills in this repo (macOS, Linux, Windows).",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "link": "node scripts/link.mjs",
+    "check": "node scripts/check.mjs",
+    "update-vendor": "node scripts/update-vendor.mjs"
+  }
+}
