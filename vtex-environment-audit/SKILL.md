@@ -26,6 +26,9 @@ Tools: `rtex` (see the `rtex` skill; it shares the `vtex` login). If `rtex` is m
 - **Source of truth over build output.** Compiled output (`styles/css` from `styles/scss`, `checkout/css` from `checkout/scss`, builder files in `_registry/`) is not a finding when its source matches: compiling the source regenerates it. Only report a source-level difference.
 - **Attention points are actions for the handoff**, framed as requests to the previous vendor or decisions for the team: request the repo at the latest version, request git history, track the handoff doc for new notes, checkout situation. No rollback recipes or Node version tips in the report.
 - **Annex the handoff document** (`MIGRACAO.md`, `HANDOFF.md`, or similar) as published in the latest Registry version, in a code block, when it exists.
+- **Leave out what any VTEX dev already knows.** The readers are VTEX developers: do not say there are no linked apps on master (link only works in dev workspaces), nor that forks miss upstream updates (obvious from the vendor). Classify the app as an own fork and stop there; no explanation or attention point that only restates the class.
+- **Apps table holds only own and third-party apps.** VTEX regional apps (`vtexbr.*`, `vtexcorreios.*`, `vtexlog.*`) go inline in the paragraph with the other VTEX apps installed separately.
+- **App names always carry the vendor** (`vtexcorreios.tracking`, `vtex.google-tag-manager`), never the bare name. Versions only for the apps in the table; the VTEX apps listed inline go without version.
 - Portuguese, plain and short. Dates in Brasília time (UTC-3).
 - Every claim the user sends gets validated against the data. If a claim is imprecise, say so (example: checkout v6 with `checkout6-custom.*` uploaded by hand is not "legacy", it is the current Smart Checkout without the `checkout-ui-custom` app).
 
@@ -37,7 +40,7 @@ Work in the scratchpad (or a temp dir), never inside the client repo. `rtex` wri
 
 ```bash
 rtex whoami 2>&1                 # account + workspace (do not copy the user into the report)
-rtex ls > apps.txt 2>&1          # Edition Apps / Installed Apps / Linked Apps
+rtex ls > apps.txt 2>&1          # Edition Apps / Installed Apps
 rtex ls 2>&1 | sed -n '/Installed Apps/,$p' | grep -v '^vtex\.'   # quick view of what is not vtex.*
 ```
 
@@ -46,13 +49,12 @@ Classify the **Installed Apps** section (Edition Apps are the VTEX package, ment
 | Class | How to tell |
 |---|---|
 | Own apps | vendor = account. Can be one (`{vendor}.store-theme`) or many (theme, backends, admin apps, checkout extensions, feeds). Find the theme by the `store` builder in its manifest, not by the name (`store-theme`, `loja-{vendor}`, `{vendor}io-theme`) |
-| Own forks of public apps | vendor = account but the name shadows a VTEX or partner app (`{vendor}.sku-selector`, `{vendor}.google-tag-manager`). Flag them: they no longer receive upstream fixes |
+| Own forks of public apps | vendor = account but the name shadows a VTEX or partner app (`{vendor}.sku-selector`, `{vendor}.google-tag-manager`). Classify as an own fork of the original app |
 | Agency apps | vendor is an agency, ours or the previous one (`{agency}.*`) |
-| VTEX regional/partner vendors | `vtexbr.*`, `vtexcorreios.*`, `vtexlog.*`: VTEX-run but not Edition and not `vtex.*` (TikTok, Correios, logistics) |
+| VTEX regional/partner vendors | `vtexbr.*`, `vtexcorreios.*`, `vtexlog.*`: VTEX-run but not Edition and not `vtex.*` (TikTok, Correios, logistics). Listed inline with the VTEX apps, not in the table |
 | Third-party vendors | partner/integration apps, often `*partnerbr` (`pagarme.*`, `appmaxpartnerbr.*`, `pagalevepartnerbr.*`, `sizebay.*`, `connectif.*`) |
 | VTEX, installed separately | `vtex.*` apps a merchant installs (GTM, FBE, Search Console, wish-list, social-selling, Google Shopping) |
 | VTEX, theme dependencies | `store-components`, `search-result`, `product-summary`, `store-graphql`... pulled by the theme's manifest |
-| Linked | anything under Linked Apps on master is a red flag |
 
 Also check for apps whose absence is a finding, e.g. no `vtex.checkout-ui-custom`. When the account has several own apps, run steps 2 to 4 for each one there is a repo for, and list the ones without a repo as a finding.
 
@@ -109,42 +111,46 @@ diff <(tr '}' '\n' < {repo}/checkout/css/checkout6-custom.css) <(tr '}' '\n' < l
 
 Normalize CRLF before diffing (repos from Windows machines differ on every line otherwise). Summarize what the live file has that the repo lacks, and the reverse.
 
+With `checkout-ui-custom` installed, the live `checkout6-custom.*` files are built from blocks marked `/* source: <app@version> */`. Split on those markers and compare only the `vtex.checkout-ui-custom` block with the repo: it holds the layout generated from the admin settings followed by the hand-pasted code, so the repo file shows up near its end. Blocks VTEX injects on its own (e.g. `vtex.email-checkout-conflict`, not in the account's app list) are platform code, not the store's: leave them out of the report.
+
+The checkout generation comes from the custom files the page loads (`checkout6-custom.*` = checkout6/Smart Checkout). The `io2.vtex.com/checkout-ui/vX.Y.Z/` in the page's script URLs is the version of the VTEX front bundle (`checkout-ui`), which VTEX updates on its own: it is **not** the checkout version, so leave it out of the report.
+
 ## Report template
 
 ```markdown
-# <Loja>: ambiente VTEX IO × repositório local
+# <Store>: ambiente VTEX IO × repositório local
 
-Levantamento de <dd/mm/aaaa>, na conta `{account}`, workspace `master`, com ferramentas internas de validação.
+Levantamento de <dd/mm/yyyy>, na conta `{account}`, workspace `master`, com ferramentas internas de validação.
 
 ## 1. Resumo
-- **Repositório local:** `<pasta>`. Está na **<versão>** <é/não é um repositório git ...>.
-- **Produção:** roda a **`{vendor}.{app}@<versão>`**.
-- **Diferença:** <N versões publicadas (<de> a <até>) não estão no repo>, publicadas em <datas>.
-- **Autoria:** <o que se sabe; o Registry não informa quem publicou>.
-- **Escopo:** <áreas afetadas; o que não mudou: node/, rotas, checkout, dependências>.
+- **Repositório local:** `<folder>`. Está na **<version>** <is / is not a git repo ...>.
+- **Produção:** roda a **`{vendor}.{app}@<version>`**.
+- **Diferença:** <N published versions (<from> to <to>) missing from the repo>, publicadas em <dates>.
+- **Autoria:** <what is known; the Registry does not say who published>.
+- **Escopo:** <affected areas; what did not change: node/, routes, checkout, dependencies>.
 
 ## 2. Apps instalados (fora do pacote padrão da VTEX)
 | App | Versão | Origem |
-<tabela + frase sobre dependências do tema e apps linkados>
+<table of own and third-party apps + paragraph with the VTEX apps installed separately, regional ones included, full names, no versions + sentence on the theme dependencies>
 
 ## 3. Versões publicadas depois do repo
 | Versão | Publicada em (Brasília) | O que mudou | Arquivos |
 
-## 4. Repositório local × <versão> publicada
-<bate ou não; só diferenças relevantes de código-fonte>
+## 4. Repositório local × <version> publicada
+<matches or not; only relevant source-code differences>
 
 ## 5. Checkout
-<checkout-ui-custom instalado ou não; arquivos no ar × repo>
+<vtex.checkout-ui-custom installed or not; live files × repo>
 
 ## 6. Pontos de atenção
-1. **Solicitar o repo na <versão instalada>** ...
+1. **Solicitar o repo na <installed version>** ...
 2. **Versionar em git / solicitar histórico** ...
 3. **Documento de migração** ...
 4. **Checkout** ...
 
 ## Anexos
-### <MIGRACAO.md> (Registry, versão <x>)
-<conteúdo em bloco de código>
+### <handoff doc> (Registry, versão <version>)
+<content in a code block>
 ```
 
 Write the report in the scratchpad unless the user names a place, give its full absolute path, and offer to publish it if it is meant for others. Working files (pulls, diffs, raw JSON) stay out of the report.
